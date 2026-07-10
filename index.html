@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Deltarune themed interactive plane tracker with draggable aircraft">
+  <title>✈ Dark World Airways — Deltarune Plane Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating particles container -->
+  <div id="particles"></div>
+
+  <!-- Dark World diamond decoration -->
+  <div class="dark-fountain" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header id="app-header">
+    <div class="header-soul">❤</div>
+    <h1>DARK WORLD AIRWAYS</h1>
+    <p class="header-subtitle">* Drag the planes. Click for info. Determination not included.</p>
+  </header>
+
+  <!-- Radar / Map area -->
+  <main id="radar-area">
+    <div class="radar-grid" aria-hidden="true"></div>
+    <div class="radar-scanline" aria-hidden="true"></div>
+
+    <!-- Plane 1: Kris's Plane -->
+    <div class="plane" id="plane-kris" data-plane="kris" role="button" tabindex="0" aria-label="Kris's plane - click for info">
+      <div class="plane-glow kris-glow"></div>
+      <div class="plane-body kris-body">
+        <svg viewBox="0 0 64 64" class="plane-svg">
+          <polygon points="32,4 8,52 32,42 56,52" fill="currentColor" stroke="#ffff00" stroke-width="1.5"/>
+          <polygon points="32,20 22,44 32,38 42,44" fill="rgba(0,0,0,0.3)"/>
+          <line x1="32" y1="4" x2="32" y2="42" stroke="#ffff00" stroke-width="1" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="plane-label">KRIS-01</div>
+      <div class="plane-trail kris-trail"></div>
+    </div>
+
+    <!-- Plane 2: Ralsei's Plane -->
+    <div class="plane" id="plane-ralsei" data-plane="ralsei" role="button" tabindex="0" aria-label="Ralsei's plane - click for info">
+      <div class="plane-glow ralsei-glow"></div>
+      <div class="plane-body ralsei-body">
+        <svg viewBox="0 0 64 64" class="plane-svg">
+          <polygon points="32,4 8,52 32,42 56,52" fill="currentColor" stroke="#2ecc71" stroke-width="1.5"/>
+          <polygon points="32,20 22,44 32,38 42,44" fill="rgba(0,0,0,0.3)"/>
+          <line x1="32" y1="4" x2="32" y2="42" stroke="#2ecc71" stroke-width="1" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="plane-label">RALSEI-02</div>
+      <div class="plane-trail ralsei-trail"></div>
+    </div>
+
+    <!-- Location markers -->
+    <div class="location-marker" style="left: 15%; top: 20%;" data-location="Castle Town">
+      <span class="marker-dot"></span>
+      <span class="marker-name">Castle Town</span>
+    </div>
+    <div class="location-marker" style="left: 70%; top: 30%;" data-location="Cyber World">
+      <span class="marker-dot"></span>
+      <span class="marker-name">Cyber World</span>
+    </div>
+    <div class="location-marker" style="left: 40%; top: 65%;" data-location="Card Kingdom">
+      <span class="marker-dot"></span>
+      <span class="marker-name">Card Kingdom</span>
+    </div>
+    <div class="location-marker" style="left: 85%; top: 70%;" data-location="Queen's Mansion">
+      <span class="marker-dot"></span>
+      <span class="marker-name">Queen's Mansion</span>
+    </div>
+    <div class="location-marker" style="left: 25%; top: 80%;" data-location="Field of Hopes">
+      <span class="marker-dot"></span>
+      <span class="marker-name">Field of Hopes</span>
+    </div>
+  </main>
+
+  <!-- Info Panel (Deltarune dialog box style) -->
+  <div id="info-panel" class="info-panel hidden" role="dialog" aria-label="Plane information">
+    <button id="info-close" class="info-close" aria-label="Close info panel">✕</button>
+    <div class="info-soul">❤</div>
+    <div class="info-content">
+      <h2 id="info-name" class="info-name"></h2>
+      <div class="info-divider"></div>
+      <div class="info-grid">
+        <div class="info-row">
+          <span class="info-label">✦ PILOT</span>
+          <span id="info-pilot" class="info-value"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">✦ LOCATION</span>
+          <span id="info-location" class="info-value"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">✦ ALTITUDE</span>
+          <span id="info-altitude" class="info-value"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">✦ SPEED</span>
+          <span id="info-speed" class="info-value"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">✦ HEADING</span>
+          <span id="info-heading" class="info-value"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">✦ STATUS</span>
+          <span id="info-status" class="info-value"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">✦ MISSION</span>
+          <span id="info-mission" class="info-value"></span>
+        </div>
+      </div>
+      <div class="info-flavor" id="info-flavor"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
